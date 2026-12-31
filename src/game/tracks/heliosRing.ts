@@ -1,0 +1,40 @@
+import type { TrackSpec } from "../types";
+
+export const HELIOS_RING: TrackSpec = {
+  id: "helios-ring",
+  name: "Helios Ring",
+  subtitle: "Wide solar orbital oval with elevated banking turns",
+  difficulty: "Cadet",
+  laps: 3,
+  trackWidth: 26,
+  primaryColor: 0x263449,
+  accentColor: 0xf59e0b,
+  planetColor: 0xd97706,
+  parTimeMs: 42000,
+  controlPoints: [
+    { x: 0, y: 0, z: -180 },
+    { x: 145, y: 14, z: -135 },
+    { x: 195, y: 26, z: 0 },
+    { x: 140, y: 8, z: 140 },
+    { x: 0, y: -12, z: 185 },
+    { x: -145, y: 6, z: 140 },
+    { x: -195, y: 22, z: 0 },
+    { x: -140, y: 10, z: -140 },
+  ],
+  gates: [
+    { id: "h-cp-0", t: 0.0, lateralOffset: 0, kind: "checkpoint", radius: 14 },
+    { id: "h-b-1", t: 0.14, lateralOffset: -4, kind: "boost", radius: 6.2 },
+    { id: "h-e-1", t: 0.24, lateralOffset: 5, kind: "energy", radius: 4.5 },
+    { id: "h-b-2", t: 0.37, lateralOffset: 0, kind: "boost", radius: 6.2 },
+    { id: "h-cp-1", t: 0.5, lateralOffset: 0, kind: "checkpoint", radius: 14 },
+    { id: "h-e-2", t: 0.61, lateralOffset: -5, kind: "energy", radius: 4.5 },
+    { id: "h-b-3", t: 0.72, lateralOffset: 4, kind: "boost", radius: 6.2 },
+    { id: "h-e-3", t: 0.85, lateralOffset: 0, kind: "energy", radius: 4.5 },
+  ],
+  hazards: [
+    { id: "h-hz-1", t: 0.2, lateralOffset: 6, radius: 3.1, heightOffset: 2.2 },
+    { id: "h-hz-2", t: 0.43, lateralOffset: -6.5, radius: 3.2, heightOffset: 2.2 },
+    { id: "h-hz-3", t: 0.66, lateralOffset: 5.5, radius: 3.0, heightOffset: 2.2 },
+    { id: "h-hz-4", t: 0.89, lateralOffset: -5, radius: 3.0, heightOffset: 2.2 },
+  ],
+};
