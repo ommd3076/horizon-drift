@@ -1,0 +1,43 @@
+import type { TrackSpec } from "../types";
+
+export const KEPLER_SLALOM: TrackSpec = {
+  id: "kepler-slalom",
+  name: "Kepler Slalom",
+  subtitle: "Technical figure-curve ribbon with tight hazard gates",
+  difficulty: "Veteran",
+  laps: 3,
+  trackWidth: 23,
+  primaryColor: 0x1e2d3f,
+  accentColor: 0x22d3ee,
+  planetColor: 0x0ea5e9,
+  parTimeMs: 47000,
+  controlPoints: [
+    { x: 0, y: 0, z: -210 },
+    { x: 115, y: 18, z: -165 },
+    { x: 170, y: -6, z: -55 },
+    { x: 95, y: 26, z: 45 },
+    { x: 175, y: 12, z: 165 },
+    { x: 0, y: -18, z: 215 },
+    { x: -165, y: 14, z: 150 },
+    { x: -105, y: 32, z: 15 },
+    { x: -175, y: 6, z: -105 },
+  ],
+  gates: [
+    { id: "k-cp-0", t: 0.0, lateralOffset: 0, kind: "checkpoint", radius: 13 },
+    { id: "k-b-1", t: 0.11, lateralOffset: 4.5, kind: "boost", radius: 5.8 },
+    { id: "k-e-1", t: 0.22, lateralOffset: -5, kind: "energy", radius: 4.2 },
+    { id: "k-b-2", t: 0.34, lateralOffset: 0, kind: "boost", radius: 5.8 },
+    { id: "k-cp-1", t: 0.5, lateralOffset: 0, kind: "checkpoint", radius: 13 },
+    { id: "k-b-3", t: 0.62, lateralOffset: -4.5, kind: "boost", radius: 5.8 },
+    { id: "k-e-2", t: 0.74, lateralOffset: 4.5, kind: "energy", radius: 4.2 },
+    { id: "k-b-4", t: 0.87, lateralOffset: 0, kind: "boost", radius: 5.8 },
+  ],
+  hazards: [
+    { id: "k-hz-1", t: 0.16, lateralOffset: -4.8, radius: 3.1, heightOffset: 2.2 },
+    { id: "k-hz-2", t: 0.28, lateralOffset: 5.2, radius: 3.1, heightOffset: 2.2 },
+    { id: "k-hz-3", t: 0.42, lateralOffset: -5.5, radius: 3.2, heightOffset: 2.2 },
+    { id: "k-hz-4", t: 0.56, lateralOffset: 4.8, radius: 3.2, heightOffset: 2.2 },
+    { id: "k-hz-5", t: 0.69, lateralOffset: -4.6, radius: 3.0, heightOffset: 2.2 },
+    { id: "k-hz-6", t: 0.81, lateralOffset: 5.0, radius: 3.0, heightOffset: 2.2 },
+  ],
+};
