@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5174:80"
+    depends_on:
+      - leaderboard
+
+  leaderboard:
+    build: ./server
+    ports:
+      - "8010:8010"
+    volumes:
+      - leaderboard_data:/data
+
+volumes:
+  leaderboard_data:
