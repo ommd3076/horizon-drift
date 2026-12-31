@@ -1,0 +1,27 @@
+:root {
+  --hd-bg: #070b12;
+  --hd-surface: rgba(12, 18, 28, 0.84);
+  --hd-surface-solid: #0f1724;
+  --hd-border: rgba(233, 238, 245, 0.14);
+  --hd-border-strong: rgba(233, 238, 245, 0.28);
+
+  --hd-ink: #e9eef5;
+  --hd-ink-secondary: #a7b4c6;
+  --hd-ink-muted: #708198;
+
+  /* Single crisp solar-amber accent + teal status for boost/slipstream */
+  --hd-accent: #f59e0b;
+  --hd-accent-hover: #d97706;
+  --hd-boost: #22d3ee;
+  --hd-danger: #ef4444;
+  --hd-ok: #34d399;
+
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --z-canvas: 0;
+  --z-hud: 10;
+  --z-overlay: 30;
+  --z-modal: 50;
+}
