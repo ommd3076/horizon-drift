@@ -23,11 +23,14 @@ import type {
 } from "../game/types";
 import { SoundEngine } from "../audio/synth";
 import { updateCameraRig } from "./cameraRig";
+import { createAmbientDebris } from "./debris";
 import { disposeObjectTree } from "./dispose";
+import { createStartPylons } from "./finishArch";
 import { createTrackProps, type TrackProps } from "./gatesMesh";
 import { createOrbitalPlanet } from "./planet";
 import { createShipMesh, type ShipRig } from "./shipMesh";
 import { createStarfield } from "./sky";
+import { createSpeedStreaks, type SpeedStreakField } from "./speedLines";
 import { OrbitalSpline } from "./spline";
 import { createTrackMesh } from "./trackMesh";
 
@@ -42,6 +45,7 @@ export class HorizonDriftEngine {
   private readonly input: InputController;
   private readonly ghostRecorder = new GhostRecorder();
   private readonly onHud: (snapshot: HudSnapshot) => void;
+  private readonly speedStreaks: SpeedStreakField;
 
   private track: TrackSpec = getTrackById("helios-ring");
   private spline: OrbitalSpline;
@@ -80,6 +84,9 @@ export class HorizonDriftEngine {
     this.scene.add(rim);
 
     this.scene.add(createStarfield());
+    this.scene.add(createAmbientDebris());
+    this.speedStreaks = createSpeedStreaks();
+    this.scene.add(this.speedStreaks.points);
     this.scene.add(this.worldGroup);
 
     this.spline = new OrbitalSpline(this.track);
@@ -117,6 +124,7 @@ export class HorizonDriftEngine {
     this.spline = new OrbitalSpline(this.track);
     this.worldGroup.add(createOrbitalPlanet(this.track.planetColor));
     this.worldGroup.add(createTrackMesh(this.spline, this.track));
+    this.worldGroup.add(createStartPylons(this.spline, this.track.trackWidth, this.track.accentColor));
     this.props = createTrackProps(this.spline, this.track);
     this.worldGroup.add(this.props.group);
 
@@ -329,6 +337,7 @@ export class HorizonDriftEngine {
       const { position, frame } = this.spline.placeOnTrack(player.progressT, player.lateral, 1.85);
       const speedRatio = Math.min(1, player.speed / PHYSICS.maxBoostSpeed);
       updateCameraRig(this.camera, this.cameraMode, position, frame, speedRatio, this.shakeAmount, dt);
+      this.speedStreaks.update(position, player.boosting, dt);
       this.sound.updateEngine(speedRatio, player.boosting, true);
     } else if (this.phase === "finished") {
       stepRacerPhysics(
