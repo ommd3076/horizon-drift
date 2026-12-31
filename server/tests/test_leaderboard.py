@@ -49,3 +49,19 @@ def test_rejects_impossible_lap_time(tmp_path: Path):
         },
     )
     assert res.status_code == 422
+
+
+def test_rejects_inconsistent_3lap_total(tmp_path: Path):
+    client = TestClient(create_app(tmp_path / "lb.db"))
+    res = client.post(
+        "/api/runs",
+        json={
+            "track_id": "helios-ring",
+            "pilot_name": "Speedhack",
+            "total_time_ms": 25000,
+            "best_lap_ms": 12000,
+            "cells_collected": 0,
+        },
+    )
+    assert res.status_code == 422
+    assert "three times" in res.json()["detail"]
