@@ -16,6 +16,6 @@ def validate_run_plausibility(payload: RunSubmit) -> tuple[bool, str | None]:
     floor_ms = TRACK_MIN_LAP_MS[payload.track_id]
     if payload.best_lap_ms < floor_ms:
         return False, f"Best lap below physical floor ({floor_ms} ms) for {payload.track_id}."
-    if payload.total_time_ms < payload.best_lap_ms * 2:
-        return False, "Total 3-lap time cannot be less than twice the best lap."
+    if payload.total_time_ms < payload.best_lap_ms * 3:
+        return False, "Total 3-lap time cannot be less than three times the best lap."
     return True, None
